@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@import '../site/site.css';
+
+/*
+ * Tokens do PAINEL (Koda Site Builder).
+ * Não confundir com os tokens --k-* que pertencem ao site gerado.
+ */
+@theme {
+  --color-canvas: #f6f6f7;
+  --color-panel: #ffffff;
+  --color-ink: #16161a;
+  --color-ink-soft: #5c5f6a;
+  --color-ink-faint: #8b8f9a;
+  --color-line: #e6e7ea;
+  --color-line-soft: #f0f0f2;
+  --color-brand: #d9480f;
+  --color-brand-soft: #fdf1ec;
+  --color-accentline: #2563eb;
+
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-panel: 12px;
+
+  --shadow-card: 0 1px 2px rgb(16 16 26 / 0.04), 0 1px 3px rgb(16 16 26 / 0.06);
+  --shadow-pop:
+    0 10px 15px -3px rgb(16 16 26 / 0.08), 0 4px 6px -4px rgb(16 16 26 / 0.06);
+  --shadow-float: 0 20px 40px -20px rgb(16 16 26 / 0.3);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accentline);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Rolagem discreta nos painéis do builder */
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4d8 transparent;
+  }
+
+  .scroll-slim::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scroll-slim::-webkit-scrollbar-thumb {
+    background: #d4d4d8;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  /* Fundo quadriculado da área de preview */
+  .preview-canvas {
+    background-color: #ececed;
+    background-image:
+      linear-gradient(45deg, #e3e3e5 25%, transparent 25%),
+      linear-gradient(-45deg, #e3e3e5 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e3e3e5 75%),
+      linear-gradient(-45deg, transparent 75%, #e3e3e5 75%);
+    background-size: 18px 18px;
+    background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-panel-in {
+  animation: panel-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-in {
+    animation: none;
+  }
+}

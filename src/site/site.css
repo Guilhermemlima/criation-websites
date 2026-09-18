@@ -1,0 +1,309 @@
+/*
+ * Estilos do site runtime.
+ * Copiado integralmente para os projetos exportados.
+ * Todas as cores vem dos tokens --k-* injetados por buildThemeVars().
+ */
+
+@theme inline {
+  --color-site-primary: var(--k-primary);
+  --color-site-primary-fg: var(--k-primary-fg);
+  --color-site-primary-soft: var(--k-primary-soft);
+  --color-site-primary-hover: var(--k-primary-hover);
+  --color-site-secondary: var(--k-secondary);
+  --color-site-secondary-fg: var(--k-secondary-fg);
+  --color-site-accent: var(--k-accent);
+  --color-site-accent-fg: var(--k-accent-fg);
+  --color-site-accent-soft: var(--k-accent-soft);
+  --color-site-bg: var(--k-bg);
+  --color-site-fg: var(--k-fg);
+  --color-site-surface: var(--k-surface);
+  --color-site-surface-2: var(--k-surface-2);
+  --color-site-border: var(--k-border);
+  --color-site-muted: var(--k-muted);
+
+  --radius-site: var(--k-radius);
+  --radius-site-lg: var(--k-radius-lg);
+  --radius-site-btn: var(--k-radius-btn);
+
+  --font-site-heading: var(--k-font-heading);
+  --font-site-body: var(--k-font-body);
+
+  --shadow-site: var(--k-shadow);
+  --shadow-site-lg: var(--k-shadow-lg);
+}
+
+/*
+ * Tudo abaixo vive na camada `components` de proposito: assim os utilitarios
+ * do Tailwind (hidden, flex, grid...) continuam vencendo as classes .k-*.
+ * Sem a camada, CSS sem layer ganha de qualquer @layer e um `hidden` no
+ * mesmo elemento de um `.k-btn` seria ignorado.
+ */
+@layer components {
+  /* ------------------------------------------------------------------ */
+  /* Base                                                                */
+  /* ------------------------------------------------------------------ */
+
+  .koda-site {
+    background-color: var(--k-bg);
+    color: var(--k-fg);
+    font-family: var(--k-font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .koda-site h1,
+  .koda-site h2,
+  .koda-site h3,
+  .koda-site h4 {
+    font-family: var(--k-font-heading);
+    font-weight: var(--k-heading-weight);
+    letter-spacing: var(--k-heading-tracking);
+    text-transform: var(--k-heading-transform);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .koda-site p {
+    text-wrap: pretty;
+  }
+
+  .koda-site :focus-visible {
+    outline: 2px solid var(--k-primary);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .koda-site img {
+    max-width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .koda-site *,
+    .koda-site *::before,
+    .koda-site *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Layout                                                              */
+  /* ------------------------------------------------------------------ */
+
+  .k-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .k-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  .k-container-narrow {
+    max-width: 880px;
+  }
+
+  .k-section {
+    padding-block: clamp(3.25rem, 9vw, var(--k-section-y));
+  }
+
+  .k-section-sm {
+    padding-block: clamp(2.5rem, 6vw, calc(var(--k-section-y) * 0.65));
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Tipografia utilitaria                                               */
+  /* ------------------------------------------------------------------ */
+
+  .k-eyebrow {
+    font-family: var(--k-font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: var(--k-eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--k-primary);
+  }
+
+  .k-title {
+    font-size: clamp(1.85rem, 4.4vw, 2.85rem);
+  }
+
+  .k-title-lg {
+    font-size: clamp(2.3rem, 6.5vw, 4rem);
+  }
+
+  .k-lead {
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    line-height: 1.7;
+    color: var(--k-muted);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Botoes                                                              */
+  /* ------------------------------------------------------------------ */
+
+  .k-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: var(--k-btn-py) var(--k-btn-px);
+    border-radius: var(--k-radius-btn);
+    font-family: var(--k-font-body);
+    font-size: 0.9375rem;
+    font-weight: var(--k-btn-weight);
+    letter-spacing: 0.01em;
+    text-transform: var(--k-btn-transform);
+    line-height: 1;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease,
+      border-color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .k-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .k-btn-primary {
+    background-color: var(--k-primary);
+    color: var(--k-primary-fg);
+  }
+
+  .k-btn-primary:hover {
+    background-color: var(--k-primary-hover);
+  }
+
+  .k-btn-accent {
+    background-color: var(--k-accent);
+    color: var(--k-accent-fg);
+  }
+
+  .k-btn-outline {
+    border-color: var(--k-border);
+    color: var(--k-fg);
+    background-color: transparent;
+  }
+
+  .k-btn-outline:hover {
+    border-color: var(--k-primary);
+    color: var(--k-primary);
+  }
+
+  .k-btn-invert {
+    background-color: var(--k-bg);
+    color: var(--k-fg);
+  }
+
+  .k-btn-on-dark {
+    border: 1px solid rgb(255 255 255 / 0.45);
+    color: #fff;
+    background-color: transparent;
+  }
+
+  .k-btn-on-dark:hover {
+    background-color: rgb(255 255 255 / 0.12);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Superficies                                                         */
+  /* ------------------------------------------------------------------ */
+
+  .k-card {
+    background-color: var(--k-bg);
+    border: 1px solid var(--k-border);
+    border-radius: var(--k-radius-lg);
+    box-shadow: var(--k-shadow);
+  }
+
+  .k-divider {
+    height: 1px;
+    background-color: var(--k-border);
+  }
+
+  .k-rule {
+    width: 3rem;
+    height: 2px;
+    background-color: var(--k-accent);
+  }
+
+  /* Media com proporcao estavel — evita CLS */
+  .k-media {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--k-surface-2);
+    border-radius: var(--k-radius);
+  }
+
+  .k-media > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .k-zoom > img {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .k-zoom:hover > img {
+    transform: scale(1.05);
+  }
+
+  /* Link discreto com sublinhado animado */
+  .k-link {
+    position: relative;
+    color: var(--k-fg);
+    transition: color 0.18s ease;
+  }
+
+  .k-link:hover {
+    color: var(--k-primary);
+  }
+}
+
+/* Entrada suave usada em heros */
+@keyframes k-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.k-rise {
+  animation: k-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.k-rise-1 {
+  animation-delay: 0.08s;
+}
+.k-rise-2 {
+  animation-delay: 0.16s;
+}
+.k-rise-3 {
+  animation-delay: 0.24s;
+}
+
+/* Acessibilidade */
+.k-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--k-primary);
+  color: var(--k-primary-fg);
+}
+
+.k-skip:focus {
+  left: 0;
+}
