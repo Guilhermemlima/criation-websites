@@ -14,7 +14,8 @@ export type SegmentId =
   | 'clinic'
   | 'services'
   | 'store'
-  | 'corporate';
+  | 'corporate'
+  | 'music';
 
 export interface Segment {
   id: SegmentId;
@@ -34,7 +35,8 @@ export type SchemaType =
   | 'MedicalBusiness'
   | 'LocalBusiness'
   | 'Store'
-  | 'Organization';
+  | 'Organization'
+  | 'MusicStore';
 
 /* ------------------------------------------------------------------ */
 /* Conteúdo da empresa                                                 */

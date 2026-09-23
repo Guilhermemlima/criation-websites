@@ -9,7 +9,7 @@ export const meta: SectionMeta = {
   name: 'Hero Loja — Vitrine',
   type: 'hero',
   style: 'Chamada com selo de oferta e vitrine de produtos ao lado',
-  segments: ['store', 'restaurant'],
+  segments: ['store', 'restaurant', 'music'],
   collections: ['offers'],
   fields: [
     { key: 'pill', label: 'Selo de destaque', type: 'text', placeholder: 'Novidades da estação' },

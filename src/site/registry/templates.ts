@@ -263,6 +263,69 @@ export const TEMPLATES: TemplateDef[] = [
   },
 
   /* ---------------------------------------------------------------- */
+  /* Instrumentos Musicais                                            */
+  /* ---------------------------------------------------------------- */
+  {
+    id: 'music-modern',
+    name: 'Instrumentos Moderno',
+    segment: 'music',
+    tier: 'Moderno',
+    description:
+      'Vitrine de produtos em destaque, galeria de modelos e contato direto pelo WhatsApp. Ideal para lojas de gaitas e instrumentos.',
+    preset: 'modern',
+    palette: {
+      primary: '#b45309',
+      secondary: '#fef3c7',
+      accent: '#1d4ed8',
+      background: '#ffffff',
+      foreground: '#1c1917',
+      muted: '#78716c',
+    },
+    sections: [
+      { componentId: 'navbar-01', data: { ctaLabel: 'Comprar agora', ctaAction: 'whatsapp' } },
+      { componentId: 'hero-store-01' },
+      { componentId: 'features-01', data: { compact: true } },
+      { componentId: 'offers-04', data: { itemCtaLabel: 'Pedir' } },
+      { componentId: 'gallery-01' },
+      { componentId: 'testimonials-01' },
+      { componentId: 'faq-01' },
+      { componentId: 'cta-01' },
+      { componentId: 'contact-02' },
+      { componentId: 'footer-01' },
+    ],
+  },
+  {
+    id: 'music-premium',
+    name: 'Instrumentos Premium',
+    segment: 'music',
+    tier: 'Premium',
+    description:
+      'Apresentação detalhada dos modelos, história da marca e curadoria de produtos. Para lojas especializadas e colecionadores.',
+    preset: 'elegant',
+    palette: {
+      primary: '#292524',
+      secondary: '#f5f0eb',
+      accent: '#b45309',
+      background: '#fdfcfa',
+      foreground: '#1c1917',
+      muted: '#8a8178',
+    },
+    sections: [
+      { componentId: 'navbar-02', data: { ctaLabel: 'Fale conosco', ctaAction: 'whatsapp', centered: true } },
+      { componentId: 'hero-02', data: { primaryLabel: 'Ver catálogo', primaryAction: 'offers', secondaryLabel: 'WhatsApp', secondaryAction: 'whatsapp' } },
+      { componentId: 'about-02' },
+      { componentId: 'offers-02', data: { itemCtaLabel: 'Tenho interesse' } },
+      { componentId: 'gallery-02' },
+      { componentId: 'stats-01' },
+      { componentId: 'testimonials-02' },
+      { componentId: 'faq-01' },
+      { componentId: 'cta-02', data: { primaryLabel: 'Falar com a loja' } },
+      { componentId: 'contact-01' },
+      { componentId: 'footer-02' },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
   /* Institucional                                                     */
   /* ---------------------------------------------------------------- */
   {

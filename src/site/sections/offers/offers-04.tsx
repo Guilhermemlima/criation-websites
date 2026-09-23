@@ -10,7 +10,7 @@ export const meta: SectionMeta = {
   name: 'Produtos — Vitrine',
   type: 'offers',
   style: 'Grade de produtos com foto, preço e botao de pedido',
-  segments: ['store', 'restaurant', 'services'],
+  segments: ['store', 'restaurant', 'services', 'music'],
   collections: ['offers'],
   fields: [
     { key: 'eyebrow', label: 'Sobretítulo', type: 'text' },

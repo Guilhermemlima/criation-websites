@@ -50,6 +50,15 @@ export const SEGMENTS: Record<SegmentId, Segment> = {
     offerLabel: 'Soluções',
     accent: '#0f4c81',
   },
+  music: {
+    id: 'music',
+    name: 'Instrumentos Musicais',
+    description: 'Lojas de gaitas, instrumentos musicais, aulas e acessórios.',
+    icon: 'music',
+    schemaType: 'MusicStore',
+    offerLabel: 'Produtos',
+    accent: '#b45309',
+  },
 };
 
 export const SEGMENT_LIST: Segment[] = Object.values(SEGMENTS);

@@ -466,6 +466,84 @@ export const CONTENT_PACKS: Record<SegmentId, ContentPack> = {
   },
 };
 
+  music: {
+    tagline: 'A melhor seleção de gaitas e instrumentos de {city}',
+    description:
+      'A {name} é referência em {city} para quem leva música a sério. Trabalhamos com as melhores marcas de gaitas, harmônicas e acessórios, atendendo músicos iniciantes e profissionais.',
+    hero: {
+      eyebrow: 'Instrumentos musicais em {city}',
+      title: 'A gaita certa para o seu som',
+      subtitle:
+        'Do iniciante ao profissional, encontre gaitas, harmônicas e acessórios selecionados por quem entende de música. Atendimento pelo WhatsApp.',
+      pill: 'Novos modelos chegando',
+    },
+    about: {
+      title: 'Paixão pela música desde o primeiro acorde',
+      text: 'A {name} nasceu da paixão por instrumentos de sopro. Em {city}, reunimos décadas de experiência para ajudar cada músico a encontrar o instrumento ideal — seja a primeira gaita ou uma peça de colecionador.',
+      textSecondary:
+        'Nossa equipe toca e conhece cada instrumento que vende. Por isso a orientação que você recebe aqui é de músico para músico, sem achismo.',
+      quote: 'O instrumento certo não escolhe o músico — o músico descobre o instrumento certo.',
+    },
+    offersIntro: {
+      title: 'Nossos instrumentos em destaque',
+      description: 'Uma seleção dos modelos mais procurados e das novidades do catálogo.',
+    },
+    features: [
+      { title: 'Gaitas de qualidade', description: 'Modelos de entrada, intermediários e profissionais.', icon: 'music' },
+      { title: 'Atendimento especializado', description: 'Nossa equipe toca e conhece cada produto.', icon: 'headphones' },
+      { title: 'Entrega para todo o Brasil', description: 'Enviamos com segurança para qualquer estado.', icon: 'truck' },
+      { title: 'Troca facilitada', description: 'Processo simples de troca dentro do prazo.', icon: 'shieldCheck' },
+    ],
+    offers: [
+      { title: 'Gaitas diatônicas', description: 'Modelos de 10 furos para blues, folk e country.', price: 'A partir de R$ 89', icon: 'music' },
+      { title: 'Gaitas cromáticas', description: 'Para quem quer todas as notas em um só instrumento.', price: 'A partir de R$ 349', icon: 'music' },
+      { title: 'Harmônicas Hohner', description: 'A marca mais clássica do mundo em um só lugar.', price: 'A partir de R$ 129', icon: 'award' },
+      { title: 'Acessórios', description: 'Cases, suportes, microfones e cordas para gaita.', price: 'A partir de R$ 29', icon: 'package' },
+      { title: 'Kits para iniciantes', description: 'Gaita + estojo + guia de tablatura.', price: 'A partir de R$ 149', icon: 'gift' },
+      { title: 'Peças raras e colecionáveis', description: 'Modelos vintage e edições especiais.', price: 'Sob consulta', icon: 'sparkles' },
+    ],
+    menu: [],
+    team: [
+      { name: 'Roberto Dias', role: 'Fundador e gaitista', bio: 'Toca há mais de 20 anos e seleciona cada instrumento do estoque.' },
+      { name: 'Letícia Campos', role: 'Atendimento', bio: 'Cuida dos pedidos e orienta clientes iniciantes.' },
+      { name: 'Hugo Salave', role: 'Técnico em instrumentos', bio: 'Realiza ajustes, manutenção e personalização de gaitas.' },
+    ],
+    testimonials: [
+      { name: 'Anderson Lima', role: 'Músico', text: 'Comprei minha primeira gaita aqui e saí com um instrumento que me colocou no caminho certo. Atendimento de quem entende.' },
+      { name: 'Tatiana Melo', role: 'Professora de música', text: 'Indico a {name} para todos os meus alunos. A qualidade dos instrumentos faz diferença real na evolução.' },
+      { name: 'Carlos Henrique', role: 'Colecionador', text: 'Encontrei um modelo raro que estava procurando há dois anos. Equipe foi incrível na busca.' },
+    ],
+    faq: [
+      { question: 'Qual gaita indicam para iniciantes?', answer: 'Recomendamos gaitas diatônicas em Dó maior para quem está começando. São versáteis e têm ótimo custo-benefício.' },
+      { question: 'Vocês entregam para todo o Brasil?', answer: 'Sim. Embalamos com cuidado e enviamos pelos Correios ou transportadora para qualquer estado.' },
+      { question: 'Fazem manutenção em gaitas?', answer: 'Sim. Nossa equipe faz ajuste de palhetas, limpeza profunda e personalização.' },
+      { question: 'Posso comprar pelo WhatsApp?', answer: 'Pode. Mande uma mensagem, tiramos suas dúvidas e enviamos o link de pagamento.' },
+      { question: 'Quais formas de pagamento?', answer: 'PIX, cartão de crédito parcelado e boleto bancário.' },
+    ],
+    stats: [
+      { value: '15 anos', label: 'Atendendo músicos' },
+      { value: '500+', label: 'Modelos em estoque' },
+      { value: '4,9', label: 'Avaliação dos clientes' },
+      { value: 'Todo o Brasil', label: 'Área de entrega' },
+    ],
+    hours: [
+      { label: 'Seg a Sex', value: '09h as 18h' },
+      { label: 'Sábado', value: '09h as 13h' },
+    ],
+    galleryAlts: [
+      'Gaitas expostas na vitrine',
+      'Detalhe de harmônica cromática',
+      'Interior da loja',
+      'Gaitista tocando',
+      'Estoque de modelos',
+      'Acessórios para gaita',
+    ],
+    ctaTitle: 'Encontre a gaita ideal na {name}',
+    ctaDescription: 'Fale com nossa equipe pelo WhatsApp. Indicamos o modelo certo para o seu nível e estilo.',
+    keywords: ['gaita', 'harmônica', 'instrumentos musicais', 'gaita em {city}', 'loja de gaitas'],
+  },
+};
+
 export function getContentPack(segment: SegmentId): ContentPack {
   return CONTENT_PACKS[segment] ?? CONTENT_PACKS.corporate;
 }
