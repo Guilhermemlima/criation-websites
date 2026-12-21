@@ -1,4 +1,5 @@
 """Porta-celular e palhetas com violão — personalizado "Miguel" / @moldarte.3d.
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 Gera: base.stl, violao.stl e montagem_preview.stl (todas as medidas em mm).
 Requer: pip install trimesh manifold3d shapely mapbox_earcut matplotlib
 """
@@ -95,7 +96,7 @@ def contorno_violao():
 
 def violao():
     corpo, contorno = contorno_violao()
-    g = ext(contorno, ESP)
+    g = U(ext(contorno.buffer(-0.4, resolution=8).buffer(0), 0.41), ext(contorno, ESP - 0.4, 0.4))  # chanfro 0,4 mm na 1ª camada
     topo = ESP
     cortes, add = [], []
     # boca + roseta
@@ -118,12 +119,15 @@ def violao():
     add.append(ext(box(-7.5, 20.2, 7.5, 21.0), 2.0, topo - 0.1))
     # pestana
     add.append(ext(box(-6.0, 130.6, 6.0, 131.8), 1.2, topo - 0.1))
-    # cordas
+    corpo_final = U(g, *add)
+    # cordas: peça separada (laranja), apoiadas em cima do tampo, sem sobrepor o corpo
+    cordas = []
     for i in range(6):
         xb = -6.25 + i * 2.5
         xn = -4.75 + i * 1.9
-        add.append(ext(Polygon([(xb - 0.3, 20.6), (xb + 0.3, 20.6), (xn + 0.3, 131.2), (xn - 0.3, 131.2)]), 0.6, topo - 0.1))
-    return U(g, *add)
+        cordas.append(ext(Polygon([(xb - 0.4, 20.6), (xb + 0.4, 20.6), (xn + 0.4, 131.2), (xn - 0.4, 131.2)]), 0.6, topo))
+    cordas = S(U(*cordas), corpo_final)
+    return corpo_final, cordas
 
 
 def pose_violao():
@@ -138,7 +142,7 @@ def pose_violao():
 # ---------------- base ----------------
 def base():
     pegada = rbox(-W / 2, 0, W / 2, D, R_CANTO)
-    b = ext(pegada, H1)
+    b = U(ext(pegada.buffer(-0.5, resolution=16), 0.51), ext(pegada, H1 - 0.5, 0.5))  # chanfro 0,5 mm
     sup = pegada.intersection(box(-W, Y_DEGRAU, W, D * 2))
     b = U(b, ext(sup, H2 - H1, H1 - 0.01))
     labio = pegada.intersection(box(-W, -1, W, LABIO_D))
@@ -146,10 +150,9 @@ def base():
     # chanfro suave nas arestas superiores: arredondamento do degrau traseiro
     # nome em relevo na face frontal
     nome = texto(NOME, 13.0)
-    nm = ext(nome, 1.4)
+    nm = ext(nome, 1.2)
     nm.apply_transform(tf.rotation_matrix(math.radians(90), [1, 0, 0]))  # extrusão -> -Y
-    nm.apply_translation([0, 0.4, (H1 + LABIO_H) / 2])
-    b = U(b, nm)
+    nm.apply_translation([0, 0.0, (H1 + LABIO_H) / 2])
     cortes = []
     # encaixe do violão (folga)
     slot = trimesh.creation.box(extents=[TAB_W + 2 * FOLGA, TAB_L + 3, ESP + 2 * FOLGA])
@@ -164,17 +167,24 @@ def base():
     ass = affinity.scale(texto(ASSINATURA, 8.0), xfact=-1, origin=(0, 0))
     ass = affinity.translate(ass, 0, D * 0.55)
     cortes.append(ext(ass, 1.6, -1.0))  # 0,6 mm de profundidade
-    return S(b, *cortes)
+    return S(b, *cortes), nm
 
 
 if __name__ == "__main__":
-    v = violao()
-    bs = base()
-    v_print = v.copy()  # imprime deitado, costas na mesa
-    v_print.export(os.path.join(OUT, "violao.stl"))
+    import exportar_3mf
+    v, cordas = violao()
+    bs, nome = base()
+    pv = pose_violao()
+    v.export(os.path.join(OUT, "violao.stl"))
+    cordas.export(os.path.join(OUT, "violao_cordas.stl"))
     bs.export(os.path.join(OUT, "base.stl"))
-    vm = v.copy(); vm.apply_transform(pose_violao())
-    trimesh.util.concatenate([bs, vm]).export(os.path.join(OUT, "montagem_preview.stl"))
-    for n, m in (("base", bs), ("violao", v)):
-        print(n, "watertight", m.is_watertight, "dims", np.round(m.extents, 1), "vol cm3", round(m.volume / 1000, 1))
-    print("colisão violão x base (vol mm3):", round(trimesh.boolean.intersection([bs, vm], engine="manifold").volume, 2))
+    nome.export(os.path.join(OUT, "base_nome.stl"))
+    vm, cm = v.copy(), cordas.copy()
+    vm.apply_transform(pv); cm.apply_transform(pv)
+    trimesh.util.concatenate([bs, nome, vm, cm]).export(os.path.join(OUT, "montagem_preview.stl"))
+    for n, m in (("base", bs), ("nome", nome), ("violao", v), ("cordas", cordas)):
+        print(n, "watertight", m.is_watertight, "dims", np.round(m.extents, 1), "vol cm3", round(m.volume / 1000, 2))
+    print("colisão violão x base (mm3):", round(trimesh.boolean.intersection([bs, vm], engine="manifold").volume, 2))
+    print("sobreposição nome x base (mm3):", round(trimesh.boolean.intersection([bs, nome], engine="manifold").volume, 3))
+    print("sobreposição cordas x violão (mm3):", round(trimesh.boolean.intersection([v, cordas], engine="manifold").volume, 3))
+    exportar_3mf.exportar(os.path.join(OUT, "porta-celular-violao-miguel.3mf"), bs, nome, v, cordas, os.path.join(OUT, "miniatura_placa.png"))
